@@ -1,0 +1,73 @@
+/* 页面基础样式 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* 页面背景 - 渐变色 */
+body {
+    font-family: 'Microsoft YaHei', '微软雅黑', sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* 游戏容器 */
+.container {
+    text-align: center;
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+/* 标题样式 */
+h1 {
+    color: #333;
+    margin-bottom: 20px;
+    font-size: 32px;
+}
+
+/* 游戏信息区域 */
+.game-info {
+    margin-bottom: 20px;
+}
+
+#current-player {
+    font-size: 18px;
+    color: #555;
+    margin-bottom: 15px;
+}
+
+/* 重新开始按钮 */
+#restart-btn {
+    padding: 10px 20px;
+    font-size: 16px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+#restart-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+#restart-btn:active {
+    transform: scale(0.98);
+}
+
+/* 棋盘画布 */
+#board {
+    background: #f0d9b5;
+    border: 3px solid #8b4513;
+    border-radius: 5px;
+    cursor: crosshair;
+    box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.1);
+}

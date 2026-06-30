@@ -1,0 +1,12 @@
+{
+  "name": "gomoku-js",
+  "version": "1.0.0",
+  "description": "五子棋小游戏 - 使用 ES 模块",
+  "type": "module",
+  "main": "src/game.js",
+  "scripts": {
+    "build": "echo '前端项目无需构建'",
+    "typecheck": "echo 'TypeScript 项目需要配置 tsc'",
+    "start": "python -m http.server 8000"
+  }
+}
