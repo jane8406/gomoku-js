@@ -93,12 +93,22 @@ function handleBoardClick(event) {
     const x = event.clientX - rect.left - PADDING;
     const y = event.clientY - rect.top - PADDING;
 
-    // 计算棋盘坐标
-    const col = Math.round(x / CELL_SIZE);
-    const row = Math.round(y / CELL_SIZE);
+    // 计算棋盘坐标，考虑点击点与交叉点的距离
+    const col = Math.round((x + CELL_SIZE / 2) / CELL_SIZE);
+    const row = Math.round((y + CELL_SIZE / 2) / CELL_SIZE);
 
     // 检查坐标是否有效
     if (col < 0 || col >= BOARD_SIZE || row < 0 || row >= BOARD_SIZE) {
+        return;
+    }
+
+    // 计算点击位置与最近交叉点的距离
+    const snapX = PADDING + col * CELL_SIZE;
+    const snapY = PADDING + row * CELL_SIZE;
+    const distance = Math.sqrt(Math.pow(event.clientX - rect.left - snapX, 2) + Math.pow(event.clientY - rect.top - snapY, 2));
+
+    // 如果距离超过 CELL_SIZE/2，拒绝此次点击
+    if (distance > CELL_SIZE / 2) {
         return;
     }
 
